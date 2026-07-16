@@ -1,0 +1,12 @@
+# Build artifact (the submission ZIP is rebuilt via ./build-dist.sh).
+dist/
+
+# Test runtime (Playwright installs into these).
+tests/e2e/node_modules/
+tests/e2e/package*.json
+tests/screenshots/node_modules/
+tests/screenshots/package*.json
+tests/screenshots/out/
+
+# OS cruft
+.DS_Store

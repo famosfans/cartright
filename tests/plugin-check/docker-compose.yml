@@ -1,0 +1,36 @@
+# Minimal WP + wp-cli stack to run the official WordPress "Plugin Check" (PCP) against the
+# free core, the same automated review the .org submission runs.
+name: hcr-plugincheck
+
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: wp
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+  cli:
+    image: wordpress:cli-php8.2
+    user: "33:33"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - wp:/var/www/html
+      - ../../:/plugin-src:ro
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: root
+      WORDPRESS_DB_PASSWORD: root
+      WORDPRESS_DB_NAME: wp
+      HOME: /tmp
+      WP_CLI_CACHE_DIR: /tmp/wpcli
+    entrypoint: ["sleep", "infinity"]
+
+volumes:
+  wp:

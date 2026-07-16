@@ -1,0 +1,39 @@
+# Real WordPress + WooCommerce integration harness for Cartright.
+# Proves the WP glue (autoloader, $wpdb schema, activation hook, WC hooks, dashboard)
+# actually runs inside WordPress — the risk the pure-PHP unit tests can't cover.
+name: hcr-itest
+
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: wp
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  cli:
+    image: wordpress:cli-php8.2
+    user: "33:33"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - wp:/var/www/html
+      - ../../:/plugin-src:ro
+      - ../../../cartright-pro:/pro-src:ro
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: root
+      WORDPRESS_DB_PASSWORD: root
+      WORDPRESS_DB_NAME: wp
+      WP_CLI_PHP_ARGS: "-d memory_limit=512M"
+      WP_CLI_CACHE_DIR: /tmp/wpcli-cache
+      HOME: /tmp
+    entrypoint: ["sleep", "infinity"]
+
+volumes:
+  wp:
