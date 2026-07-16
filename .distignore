@@ -1,0 +1,13 @@
+# Files NOT deployed to the WordPress.org SVN trunk (dev-only / repo-only).
+# The 10up deploy action ships everything EXCEPT these; keep it in sync with build-dist.sh.
+/.github
+/.git
+/.gitignore
+/.distignore
+/.wordpress-org
+/tests
+/dist
+/build-dist.sh
+/README.md
+/SUBMIT.md
+.DS_Store
