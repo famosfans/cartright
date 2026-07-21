@@ -1,10 +1,10 @@
 === Cartright for WooCommerce ===
 Contributors: famosmedia
-Tags: woocommerce, abandoned cart, cart recovery, email
+Tags: woocommerce, abandoned cart, cart recovery, abandoned cart recovery, cart abandonment
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,16 @@ actual completed orders — so the numbers on your dashboard match the money in 
   plugin) — there is no external service and no per-email fee.
 * **Transparent dashboard.** See how many carts were counted, held, or filtered — and the
   reason each filtered cart was excluded.
+
+= Why Cartright is different =
+
+Most WooCommerce abandoned cart recovery tools are monthly SaaS services: they route your
+shoppers' data through their servers, cap how many recovery emails you can send, and inflate
+"recovered revenue" with estimates. Cartright is the opposite — it is fully self-hosted, sends
+abandoned cart emails through your own SMTP with no per-email fee and no sending limit, counts
+only real session-verified abandons, and reports recovered revenue reconciled to actual paid
+orders. You recover abandoned carts on your own WordPress install, and Pro is a one-time
+(Lifetime) license instead of a recurring subscription.
 
 = Free vs Pro =
 
@@ -73,6 +83,10 @@ multi-step sequence.
 3. Recovery email editor — configurable subject and body per step, with {recovery_link} and {site_name} placeholders. The free core sends one reminder; Pro unlocks the full multi-step sequence.
 
 == Changelog ==
+
+= 0.1.1 =
+* Readme: clearer positioning and improved search metadata (tags, description). No functional changes to the plugin.
+* Packaging: exclude the test runner from the distributed build.
 
 = 0.1.0 =
 * Initial release: session-verified cart tracking, transparent dashboard, single recovery

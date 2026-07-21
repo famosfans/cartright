@@ -8,6 +8,7 @@
 /tests
 /dist
 /build-dist.sh
+/run-tests.sh
 /README.md
 /SUBMIT.md
 .DS_Store
