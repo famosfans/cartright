@@ -2,12 +2,14 @@
 
 /**
  * Plugin Name:       Cartright for WooCommerce
+ * Plugin URI:        https://cartright.co/
  * Description:       Session-verified abandoned-cart recovery for WooCommerce: tracks genuine human shopping sessions, reports revenue reconciled against real completed orders, and sends a recovery reminder through your own SMTP. Self-hosted, no external service.
  * Version:           0.1.0
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Requires Plugins:  woocommerce
  * Author:            famosMedia Technologies
+ * Author URI:        https://cartright.co/
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       cartright

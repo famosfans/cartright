@@ -146,7 +146,10 @@ final class Dashboard
         echo '<p class="description">'
             . esc_html__('Sent to verified abandoned carts through your own SMTP. Placeholders: {recovery_link}, {site_name}.', 'cartright');
         if ($count === 1) {
-            echo ' ' . esc_html__('The free core sends one reminder; the Pro add-on unlocks the full sequence.', 'cartright');
+            echo ' ' . esc_html__('The free core sends one reminder.', 'cartright')
+                . ' <a href="https://cartright.co/#pricing" target="_blank" rel="noopener noreferrer">'
+                . esc_html__('Cartright Pro unlocks the full 3-step sequence.', 'cartright')
+                . '</a>';
         }
         echo '</p>';
 
